@@ -1,0 +1,122 @@
+index.html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bảng điều khiển sản phẩm</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+  <h2 class="text-center mb-4">📦 Bảng điều khiển sản phẩm</h2>
+
+  <!-- Thanh công cụ -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <input id="searchInput" class="form-control" placeholder="🔍 Tìm theo tên sản phẩm...">
+    </div>
+
+    <div class="col-md-2">
+      <select id="pageSize" class="form-select">
+        <option value="5">5 / trang</option>
+        <option value="10" selected>10 / trang</option>
+        <option value="20">20 / trang</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <button class="btn btn-success w-100" onclick="exportCSV()">⬇ Xuất CSV</button>
+    </div>
+
+    <div class="col-md-3">
+      <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#createModal">
+        ➕ Tạo sản phẩm
+      </button>
+    </div>
+  </div>
+
+  <!-- Bảng -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Mã</th>
+          <th class="sortable" onclick="sortBy('title')">Tên sản phẩm ⬍</th>
+          <th class="sortable" onclick="sortBy('price')">Giá ⬍</th>
+          <th>Danh mục</th>
+          <th>Hình ảnh</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Phân trang -->
+  <nav>
+    <ul class="pagination justify-content-center" id="pagination"></ul>
+  </nav>
+</div>
+
+<!-- Modal Chi tiết / Cập nhật -->
+<div class="modal fade" id="detailModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chi tiết sản phẩm</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editId">
+
+        <label>Tên sản phẩm</label>
+        <input id="editTitle" class="form-control mb-2">
+
+        <label>Giá</label>
+        <input id="editPrice" type="number" class="form-control mb-2">
+
+        <label>Mô tả</label>
+        <textarea id="editDescription" class="form-control mb-2"></textarea>
+
+        <label>URL hình ảnh</label>
+        <input id="editImage" class="form-control">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" onclick="updateProduct()">💾 Cập nhật</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tạo -->
+<div class="modal fade" id="createModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5>Tạo sản phẩm mới</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input id="createTitle" class="form-control mb-2" placeholder="Tên sản phẩm">
+        <input id="createPrice" type="number" class="form-control mb-2" placeholder="Giá">
+        <textarea id="createDescription" class="form-control mb-2" placeholder="Mô tả"></textarea>
+        <input id="createImage" class="form-control" placeholder="URL hình ảnh">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="createProduct()">➕ Tạo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+\
+
